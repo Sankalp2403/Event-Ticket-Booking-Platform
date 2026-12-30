@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Your profile | Ticketing</title>
+  <meta name="description" content="Tell us about yourself so squads and events can match you: phone, age, interests and a short bio.">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#f3ece0">
+  <meta name="color-scheme" content="light dark">
+  <script>(function(){try{var t=localStorage.getItem("theme");if(["forest","neutral","lilac","ocean","matcha","berry"].indexOf(t)>-1)t="coffee";var c={light:"#f3ece0",dark:"#2b2d31",coffee:"#2a1d17"};if(c[t]){document.documentElement.setAttribute("data-theme",t);var m=document.querySelector("meta[name=theme-color]");if(m)m.setAttribute("content",c[t])}}catch(e){}})()</script>
+  <link rel="canonical" href="%BASE_URL%/profile">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta property="og:site_name" content="Ticketing">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Your profile | Ticketing">
+  <meta property="og:description" content="Tell us about yourself so squads and events can match you: phone, age, interests and a short bio.">
+  <meta property="og:url" content="%BASE_URL%/profile">
+  <meta property="og:image" content="%BASE_URL%/img/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Ticketing: a ticket stub beside a seat map with two seats selected">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Your profile | Ticketing">
+  <meta name="twitter:description" content="Tell us about yourself so squads and events can match you: phone, age, interests and a short bio.">
+  <meta name="twitter:image" content="%BASE_URL%/img/og-image.png">
+  <meta name="twitter:image:alt" content="Ticketing: a ticket stub beside a seat map with two seats selected">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Instrument+Sans:wght@400;600&display=swap">
+  <link rel="stylesheet" href="/css/style.css">
+    <script src="/js/common.js" defer></script>
+  <script src="/js/profile.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="nav" id="nav"></header>
+  <main id="main">
+    <h1>Your profile</h1>
+    <p class="muted" id="intro">The people in your squads see your name, bio and interests. Your phone number, age and emergency contact stay private.</p>
+    <div id="alert"></div>
+    <form id="profile-form" class="panel profile-card" novalidate>
+      <h2>About you</h2>
+      <div class="row">
+        <div><label for="p-name">Full name</label><input id="p-name" type="text" maxlength="100" autocomplete="name" required></div>
+        <div><label for="p-age">Age</label><input id="p-age" type="number" min="13" max="100" inputmode="numeric" required></div>
+      </div>
+      <div class="row">
+        <div><label for="p-phone">Phone number</label><input id="p-phone" type="tel" maxlength="20" autocomplete="tel" placeholder="+91 98765 43210" required></div>
+        <div><label for="p-city">City</label><input id="p-city" type="text" maxlength="100" autocomplete="address-level2" placeholder="Pune" required></div>
+      </div>
+      <label for="p-bio">About me <span class="muted small">(shown to your squads)</span></label>
+      <textarea id="p-bio" rows="4" maxlength="500" placeholder="Weekend runner, board game addict, always up for live music. Happy to split a cab home." required></textarea>
+      <div class="field-hint"><span id="bio-count">0</span>/500</div>
+
+      <h2 style="margin-top:1.6rem">Interests</h2>
+      <p class="muted small">Pick the kinds of events you like. We use this to recommend events, along with the ones you have already been to.</p>
+      <div class="chips" id="interests" role="group" aria-label="Interests"></div>
+
+      <h2 style="margin-top:1.6rem">Emergency contact <span class="muted small">(optional, private)</span></h2>
+      <div class="row">
+        <div><label for="p-ec-name">Contact name</label><input id="p-ec-name" type="text" maxlength="100"></div>
+        <div><label for="p-ec-phone">Contact phone</label><input id="p-ec-phone" type="tel" maxlength="20"></div>
+      </div>
+
+      <div class="row-between" style="margin-top:1.6rem">
+        <a id="skip" class="muted" href="/" hidden>Skip for now</a>
+        <button class="btn btn-primary" type="submit" id="save">Save profile</button>
+      </div>
+    </form>
+  </main>
+  <footer class="footer" id="footer"></footer>
+</body>
+</html>

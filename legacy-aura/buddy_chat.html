@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AURA // Stranger Buddy Chat</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&family=Space+Grotesk:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root { --bg: #090a0f; --surface: rgba(19, 22, 34, 0.7); --border: rgba(255, 255, 255, 0.08); --text-main: #f3f4f6; --text-muted: #9ca3af; --accent-primary: #f43f5e; --accent-secondary: #8b5cf6; }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', sans-serif; }
+        body { background-color: var(--bg); color: var(--text-main); min-height: 100vh; display: flex; flex-direction: column; }
+        nav { display: flex; justify-content: space-between; align-items: center; padding: 24px 48px; border-bottom: 1px solid var(--border); background: rgba(9, 10, 15, 0.8); backdrop-filter: blur(12px); }
+        .logo { font-family: 'Space Grotesk', sans-serif; font-size: 24px; font-weight: 700; color: #fff; text-decoration: none; display: flex; align-items: center; gap: 8px; }
+        .logo span { width: 10px; height: 10px; background: var(--accent-primary); border-radius: 50%; }
+        .container { max-width: 800px; width: 100%; margin: 0 auto; padding: 40px 24px; flex: 1; display: flex; flex-direction: column; }
+        .chat-box { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; flex: 1; display: flex; flex-direction: column; backdrop-filter: blur(16px); overflow: hidden; height: 500px; }
+        .chat-header { padding: 20px; border-bottom: 1px solid var(--border); font-family: 'Space Grotesk'; font-size: 18px; display: flex; justify-content: space-between; align-items: center; }
+        .chat-messages { flex: 1; padding: 20px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; }
+        .message { padding: 12px 16px; border-radius: 12px; max-width: 70%; font-size: 14px; line-height: 1.4; }
+        .message.incoming { background: rgba(255,255,255,0.05); align-self: flex-start; border: 1px solid var(--border); }
+        .message.outgoing { background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary)); color: #fff; align-self: flex-end; }
+        .chat-input-area { padding: 20px; border-top: 1px solid var(--border); display: flex; gap: 12px; background: rgba(9,10,15,0.4); }
+        input { flex: 1; padding: 12px 16px; background: rgba(9, 10, 15, 0.6); border: 1px solid var(--border); border-radius: 10px; color: var(--text-main); outline: none; }
+        .btn { padding: 0 24px; border-radius: 10px; border: none; background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary)); color: #fff; font-weight: 700; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="index.html" class="logo"><span></span>AURA OS</a>
+        <a href="explore.html" style="color: var(--text-muted); text-decoration: none; font-size: 14px;">← Back to App</a>
+    </nav>
+    <div class="container">
+        <h2 style="font-family: 'Space Grotesk'; font-size: 28px; margin-bottom: 8px;">Stranger Buddy Lounge</h2>
+        <p style="color: var(--text-muted); margin-bottom: 24px; font-size: 14px;">Connect with anonymous attendees sharing the same event showtimes.</p>
+        
+        <div class="chat-box">
+            <div class="chat-header">
+                <span>🟢 Connected to Anonymous Peer</span>
+                <button onclick="findNewBuddy()" style="background: none; border: 1px solid var(--border); color: var(--text-muted); padding: 6px 12px; border-radius: 6px; cursor: pointer; font-size: 12px;">Next Buddy</button>
+            </div>
+            <div class="chat-messages" id="chatMessages">
+                <div class="message incoming">Hey! Are you planning to attend the upcoming concert this weekend?</div>
+            </div>
+            <div class="chat-input-area">
+                <input type="text" id="messageInput" placeholder="Type a message..." onkeypress="if(event.key === 'Enter') sendMessage()">
+                <button class="btn" onclick="sendMessage()">Send</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function sendMessage() {
+            const input = document.getElementById('messageInput');
+            const text = input.value.trim();
+            if(!text) return;
+
+            const box = document.getElementById('chatMessages');
+            box.innerHTML += `<div class="message outgoing">${text}</div>`;
+            input.value = "";
+            box.scrollTop = box.scrollHeight;
+
+            // Simulated auto-reply from peer
+            setTimeout(() => {
+                box.innerHTML += `<div class="message incoming">That sounds awesome! Let's try grabbing seats close to each other.</div>`;
+                box.scrollTop = box.scrollHeight;
+            }, 1200);
+        }
+
+        function findNewBuddy() {
+            const box = document.getElementById('chatMessages');
+            box.innerHTML = `<div class="message incoming">Matched with a new anonymous buddy! Say hello.</div>`;
+        }
+    </script>
+</body>
+</html>

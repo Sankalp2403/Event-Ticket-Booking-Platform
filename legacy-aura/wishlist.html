@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AURA // Wishlist</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&family=Space+Grotesk:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root { --bg: #090a0f; --surface: rgba(19, 22, 34, 0.7); --border: rgba(255, 255, 255, 0.08); --text-main: #f3f4f6; --text-muted: #9ca3af; --accent-primary: #f43f5e; --accent-secondary: #8b5cf6; }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', sans-serif; }
+        body { background-color: var(--bg); color: var(--text-main); min-height: 100vh; display: flex; flex-direction: column; }
+        nav { display: flex; justify-content: space-between; align-items: center; padding: 24px 48px; border-bottom: 1px solid var(--border); background: rgba(9, 10, 15, 0.8); backdrop-filter: blur(12px); }
+        .logo { font-family: 'Space Grotesk', sans-serif; font-size: 24px; font-weight: 700; color: #fff; text-decoration: none; display: flex; align-items: center; gap: 8px; }
+        .logo span { width: 10px; height: 10px; background: var(--accent-primary); border-radius: 50%; }
+        .nav-links { display: flex; gap: 16px; align-items: center; }
+        .nav-link { color: var(--text-muted); text-decoration: none; font-weight: 600; padding: 8px 16px; }
+        .nav-link.active { color: #fff; }
+        .container { max-width: 1200px; width: 100%; margin: 0 auto; padding: 40px 24px; flex: 1; }
+        h2 { font-family: 'Space Grotesk', sans-serif; font-size: 32px; margin-bottom: 8px; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 24px; margin-top: 24px; }
+        .card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 24px; backdrop-filter: blur(12px); }
+        .card h3 { font-family: 'Space Grotesk'; font-size: 20px; margin-bottom: 8px; }
+        .card p { color: var(--text-muted); font-size: 14px; margin-bottom: 16px; }
+        .btn-remove { background: rgba(244, 63, 94, 0.1); border: 1px solid rgba(244, 63, 94, 0.3); color: var(--accent-primary); padding: 8px 16px; border-radius: 8px; cursor: pointer; font-weight: 700; width: 100%; }
+    </style>
+</head>
+<body onload="loadWishlist()">
+    <nav>
+        <a href="index.html" class="logo"><span></span>AURA OS</a>
+        <div class="nav-links">
+            <a href="explore.html" class="nav-link">Explore</a>
+            <a href="wishlist.html" class="nav-link active">Wishlist</a>
+            <a href="community.html" class="nav-link">Community</a>
+            <a href="dashboard.html" class="nav-link">Dashboard</a>
+        </div>
+    </nav>
+    <div class="container">
+        <h2>Your Saved Wishlist</h2>
+        <p style="color: var(--text-muted);">Quick-access bookmarks for events you plan to attend.</p>
+        <div class="grid" id="wishlistGrid">
+            <p style="color: var(--text-muted);">Loading wishlist items...</p>
+        </div>
+    </div>
+
+    <script>
+        function loadWishlist() {
+            const wishlist = JSON.parse(localStorage.getItem('aura_wishlist') || '[]');
+            const grid = document.getElementById('wishlistGrid');
+            grid.innerHTML = "";
+
+            if(wishlist.length === 0) {
+                grid.innerHTML = `<p style="color: var(--text-muted);">Your wishlist is empty. Browse shows in Explore and save them!</p>`;
+                return;
+            }
+
+            wishlist.forEach((item, index) => {
+                grid.innerHTML += `
+                    <div class="card">
+                        <h3>${item.title}</h3>
+                        <p>${item.description}</p>
+                        <button class="btn-remove" onclick="removeFromWishlist(${index})">Remove from Wishlist</button>
+                    </div>
+                `;
+            });
+        }
+
+        function removeFromWishlist(index) {
+            let wishlist = JSON.parse(localStorage.getItem('aura_wishlist') || '[]');
+            wishlist.splice(index, 1);
+            localStorage.setItem('aura_wishlist', JSON.stringify(wishlist));
+            loadWishlist();
+        }
+    </script>
+</body>
+</html>

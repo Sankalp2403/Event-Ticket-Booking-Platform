@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AURA // Stranger Group Requests</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&family=Space+Grotesk:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root { --bg: #090a0f; --surface: rgba(19, 22, 34, 0.7); --border: rgba(255, 255, 255, 0.08); --text-main: #f3f4f6; --text-muted: #9ca3af; --accent-primary: #f43f5e; --accent-secondary: #8b5cf6; --success: #10b981; }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', sans-serif; }
+        body { background-color: var(--bg); color: var(--text-main); min-height: 100vh; display: flex; flex-direction: column; }
+        nav { display: flex; justify-content: space-between; align-items: center; padding: 24px 48px; border-bottom: 1px solid var(--border); background: rgba(9, 10, 15, 0.8); backdrop-filter: blur(12px); }
+        .logo { font-family: 'Space Grotesk', sans-serif; font-size: 24px; font-weight: 700; color: #fff; text-decoration: none; display: flex; align-items: center; gap: 8px; }
+        .logo span { width: 10px; height: 10px; background: var(--accent-primary); border-radius: 50%; }
+        .container { max-width: 1200px; width: 100%; margin: 0 auto; padding: 40px 24px; flex: 1; }
+        h2 { font-family: 'Space Grotesk', sans-serif; font-size: 32px; margin-bottom: 8px; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 24px; margin-top: 24px; }
+        .card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 24px; backdrop-filter: blur(12px); display: flex; flex-direction: column; justify-content: space-between; }
+        .card h3 { font-family: 'Space Grotesk'; font-size: 20px; margin-bottom: 8px; }
+        .card p { color: var(--text-muted); font-size: 14px; margin-bottom: 16px; }
+        .btn { width: 100%; padding: 10px; border-radius: 10px; border: none; background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary)); color: #fff; font-weight: 700; cursor: pointer; }
+        .btn-joined { background: rgba(16, 185, 129, 0.2); border: 1px solid var(--success); color: var(--success); }
+        .create-box { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 24px; margin-bottom: 32px; }
+        input { width: 100%; padding: 12px 16px; background: rgba(9, 10, 15, 0.6); border: 1px solid var(--border); border-radius: 10px; color: var(--text-main); margin-bottom: 12px; outline: none; }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="index.html" class="logo"><span></span>AURA OS</a>
+        <a href="explore.html" style="color: var(--text-muted); text-decoration: none; font-size: 14px;">← Back to App</a>
+    </nav>
+    <div class="container">
+        <h2>Stranger Group Matchmaking</h2>
+        <p style="color: var(--text-muted); margin-bottom: 24px;">Post a request to form a group or join open seating squads for live shows.</p>
+        
+        <div class="create-box">
+            <h3 style="font-family: 'Space Grotesk'; font-size: 18px; margin-bottom: 12px;">Create Open Group Request</h3>
+            <input type="text" id="groupTitle" placeholder="Event / Show Title (e.g., Pune Rock Fest Show 1)">
+            <input type="text" id="groupDesc" placeholder="Description (e.g., Looking for 2 more people for Section A)">
+            <button class="btn" style="width: auto; padding: 10px 24px;" onclick="createGroupRequest()">Publish Request</button>
+        </div>
+
+        <h3 style="font-family: 'Space Grotesk'; font-size: 22px; margin-bottom: 16px;">Active Stranger Groups</h3>
+        <div class="grid" id="groupGrid">
+            <div class="card">
+                <div>
+                    <h3>Acoustic Night Squad</h3>
+                    <p>Host: Alex M. • Looking for 3 members to book adjacent row B seats together.</p>
+                </div>
+                <button class="btn" onclick="toggleJoin(this)">Request to Join</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function createGroupRequest() {
+            const title = document.getElementById('groupTitle').value;
+            const desc = document.getElementById('groupDesc').value;
+            if(!title || !desc) { alert("Please fill out both fields."); return; }
+
+            const grid = document.getElementById('groupGrid');
+            grid.innerHTML += `
+                <div class="card">
+                    <div>
+                        <h3>${title}</h3>
+                        <p>Host: You • ${desc}</p>
+                    </div>
+                    <button class="btn btn-joined">Request Pending</button>
+                </div>
+            `;
+            document.getElementById('groupTitle').value = "";
+            document.getElementById('groupDesc').value = "";
+        }
+
+        function toggleJoin(btn) {
+            btn.classList.toggle('btn-joined');
+            if(btn.classList.contains('btn-joined')) {
+                btn.innerText = "Request Sent ✓";
+            } else {
+                btn.innerText = "Request to Join";
+            }
+        }
+    </script>
+</body>
+</html>

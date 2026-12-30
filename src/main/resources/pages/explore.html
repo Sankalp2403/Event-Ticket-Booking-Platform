@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Explore live events and shows | Ticketing</title>
+  <meta name="description" content="Search live events by title, filter by category and language, and open any event to see its shows and pick seats.">
+  <meta name="robots" content="index,follow">
+  <meta name="theme-color" content="#f3ece0">
+  <meta name="color-scheme" content="light dark">
+  <script>(function(){try{var t=localStorage.getItem("theme");if(["forest","neutral","lilac","ocean","matcha","berry"].indexOf(t)>-1)t="coffee";var c={light:"#f3ece0",dark:"#2b2d31",coffee:"#2a1d17"};if(c[t]){document.documentElement.setAttribute("data-theme",t);var m=document.querySelector("meta[name=theme-color]");if(m)m.setAttribute("content",c[t])}}catch(e){}})()</script>
+  <link rel="canonical" href="%BASE_URL%/events">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta property="og:site_name" content="Ticketing">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Explore live events and shows | Ticketing">
+  <meta property="og:description" content="Search live events by title, filter by category and language, and open any event to see its shows and pick seats.">
+  <meta property="og:url" content="%BASE_URL%/events">
+  <meta property="og:image" content="%BASE_URL%/img/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Ticketing: a ticket stub beside a seat map with two seats selected">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Explore live events and shows | Ticketing">
+  <meta name="twitter:description" content="Search live events by title, filter by category and language, and open any event to see its shows and pick seats.">
+  <meta name="twitter:image" content="%BASE_URL%/img/og-image.png">
+  <meta name="twitter:image:alt" content="Ticketing: a ticket stub beside a seat map with two seats selected">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Instrument+Sans:wght@400;600&display=swap">
+  <link rel="stylesheet" href="/css/style.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "%BASE_URL%/"}, {"@type": "ListItem", "position": 2, "name": "Events", "item": "%BASE_URL%/events"}]}</script>
+  <script src="/js/common.js" defer></script>
+  <script src="/js/explore.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="nav" id="nav"></header>
+  <main id="main">
+    <nav class="crumbs" aria-label="Breadcrumb"><ol id="crumbs"><li><a href="/">Home</a></li><li aria-current="page">Events</li></ol></nav>
+    <h1>Explore events</h1>
+    <section id="recs" class="recs" aria-label="Recommended for you" hidden></section>
+    <form id="filters" class="filters" role="search">
+      <div class="f-q"><label for="q">Search by title or venue</label><input type="search" id="q" maxlength="100" placeholder="Event, venue or city…"></div>
+      <div><label for="cat">Category</label><select id="cat"><option value="">All</option></select></div>
+      <div><label for="lang">Language</label><select id="lang"><option value="">Any</option></select></div>
+      <div><label for="slot">Time slot</label><select id="slot"><option value="">Any time</option><option value="MORNING">Morning (5 am – 12 pm)</option><option value="AFTERNOON">Afternoon (12 – 5 pm)</option><option value="EVENING">Evening (5 – 9 pm)</option><option value="NIGHT">Night (9 pm – 5 am)</option></select></div>
+      <div><label for="sort">Sort by</label><select id="sort"><option value="title">Title A to Z</option><option value="soon">Soonest show</option><option value="short">Shortest first</option><option value="long">Longest first</option></select></div>
+      <div><button class="btn btn-block" type="reset" id="reset">Clear filters</button></div>
+    </form>
+    <p class="muted" id="count" aria-live="polite"></p>
+    <div id="alert"></div>
+    <div id="list" class="grid"></div>
+    <div id="pager" class="pager"></div>
+  </main>
+  <footer class="footer" id="footer"></footer>
+</body>
+</html>

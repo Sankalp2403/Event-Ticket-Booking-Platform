@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Admin console | Ticketing</title>
+  <meta name="description" content="Create venues, events and shows for the Ticketing catalogue.">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#f3ece0">
+  <meta name="color-scheme" content="light dark">
+  <script>(function(){try{var t=localStorage.getItem("theme");if(["forest","neutral","lilac","ocean","matcha","berry"].indexOf(t)>-1)t="coffee";var c={light:"#f3ece0",dark:"#2b2d31",coffee:"#2a1d17"};if(c[t]){document.documentElement.setAttribute("data-theme",t);var m=document.querySelector("meta[name=theme-color]");if(m)m.setAttribute("content",c[t])}}catch(e){}})()</script>
+  <link rel="canonical" href="%BASE_URL%/admin">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta property="og:site_name" content="Ticketing">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Admin console | Ticketing">
+  <meta property="og:description" content="Create venues, events and shows for the Ticketing catalogue.">
+  <meta property="og:url" content="%BASE_URL%/admin">
+  <meta property="og:image" content="%BASE_URL%/img/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Ticketing: a ticket stub beside a seat map with two seats selected">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Admin console | Ticketing">
+  <meta name="twitter:description" content="Create venues, events and shows for the Ticketing catalogue.">
+  <meta name="twitter:image" content="%BASE_URL%/img/og-image.png">
+  <meta name="twitter:image:alt" content="Ticketing: a ticket stub beside a seat map with two seats selected">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Instrument+Sans:wght@400;600&display=swap">
+  <link rel="stylesheet" href="/css/style.css">
+  <script src="/js/common.js" defer></script>
+  <script src="/js/dashboard.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="nav" id="nav"></header>
+  <main id="main">
+    <nav class="crumbs" aria-label="Breadcrumb"><ol id="crumbs"><li><a href="/">Home</a></li><li aria-current="page">Admin</li></ol></nav>
+    <h1>Admin</h1>
+    <p class="muted">Create venues, events and shows. Creating a show generates its seats from the venue layout.</p>
+    <div id="alert"></div>
+    <div class="cols">
+      <form class="panel" id="venue-form">
+        <h2>New venue</h2>
+        <label for="v-name">Name</label><input id="v-name" required maxlength="150">
+        <div class="row"><div><label for="v-city">City</label><input id="v-city" required maxlength="100"></div>
+        <div><label for="v-address">Address</label><input id="v-address" required maxlength="255"></div></div>
+        <div class="row"><div><label for="v-lat">Latitude (for the map)</label><input id="v-lat" type="number" step="any" min="-90" max="90" placeholder="18.5204"></div>
+        <div><label for="v-lng">Longitude</label><input id="v-lng" type="number" step="any" min="-180" max="180" placeholder="73.8567"></div></div>
+        <div class="row"><div><label for="v-rows">Rows (1 to 26)</label><input id="v-rows" type="number" min="1" max="26" value="8" required></div>
+        <div><label for="v-per">Seats per row (1 to 50)</label><input id="v-per" type="number" min="1" max="50" value="12" required></div></div>
+        <button class="btn btn-primary" style="margin-top:1rem" type="submit">Create venue</button>
+      </form>
+      <form class="panel" id="event-form">
+        <h2>New event</h2>
+        <label for="e-title">Title</label><input id="e-title" required maxlength="200">
+        <div class="row"><div><label for="e-cat">Category</label><input id="e-cat" required maxlength="50" placeholder="Concert"></div>
+        <div><label for="e-lang">Language</label><input id="e-lang" maxlength="50"></div>
+        <div><label for="e-dur">Minutes</label><input id="e-dur" type="number" min="1"></div></div>
+        <label for="e-desc">Description</label><textarea id="e-desc" rows="3" maxlength="5000"></textarea>
+        <button class="btn btn-primary" style="margin-top:1rem" type="submit">Create event</button>
+      </form>
+      <form class="panel" id="show-form">
+        <h2>New show</h2>
+        <label for="s-event">Event</label><select id="s-event" required></select>
+        <label for="s-venue">Venue</label><select id="s-venue" required></select>
+        <div class="field-hint" id="venue-hint">Venues created in this browser appear here. Or type an ID below.</div>
+        <label for="s-venue-id">Venue ID (optional)</label><input id="s-venue-id" type="number" min="1">
+        <div class="row"><div><label for="s-start">Start time</label><input id="s-start" type="datetime-local" required></div>
+        <div><label for="s-price">Price (INR)</label><input id="s-price" type="number" min="0" step="0.01" required></div></div>
+        <button class="btn btn-primary" style="margin-top:1rem" type="submit">Create show</button>
+      </form>
+    </div>
+    <div class="panel">
+      <div class="row-between"><h2>Occupancy report</h2><button class="btn btn-small" id="occ-refresh" type="button">Refresh</button></div>
+      <p class="muted" id="occ-summary">Loading…</p>
+      <div class="table-wrap"><table class="data-table" id="occ-table"><thead><tr><th>Event</th><th>Venue</th><th>When</th><th>Booked</th><th>Held</th><th>Free</th><th>Occupancy</th><th>Revenue</th></tr></thead><tbody></tbody></table></div>
+    </div>
+    <div class="panel">
+      <div class="row-between"><h2>Open reports</h2><button class="btn btn-small" id="rep-refresh" type="button">Refresh</button></div>
+      <div id="rep-list" class="muted">Loading…</div>
+    </div>
+    <div class="panel"><h2>Created this session</h2><div id="log" class="muted">Nothing yet.</div></div>
+  </main>
+  <footer class="footer" id="footer"></footer>
+</body>
+</html>

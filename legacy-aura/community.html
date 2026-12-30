@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AURA // Community Subscriptions</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&family=Space+Grotesk:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root { --bg: #090a0f; --surface: rgba(19, 22, 34, 0.7); --border: rgba(255, 255, 255, 0.08); --text-main: #f3f4f6; --text-muted: #9ca3af; --accent-primary: #f43f5e; --accent-secondary: #8b5cf6; --success: #10b981; }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', sans-serif; }
+        body { background-color: var(--bg); color: var(--text-main); min-height: 100vh; display: flex; flex-direction: column; }
+        nav { display: flex; justify-content: space-between; align-items: center; padding: 24px 48px; border-bottom: 1px solid var(--border); background: rgba(9, 10, 15, 0.8); backdrop-filter: blur(12px); }
+        .logo { font-family: 'Space Grotesk', sans-serif; font-size: 24px; font-weight: 700; color: #fff; text-decoration: none; display: flex; align-items: center; gap: 8px; }
+        .logo span { width: 10px; height: 10px; background: var(--accent-primary); border-radius: 50%; }
+        .nav-links { display: flex; gap: 16px; align-items: center; }
+        .nav-link { color: var(--text-muted); text-decoration: none; font-weight: 600; padding: 8px 16px; }
+        .nav-link.active { color: #fff; }
+        .container { max-width: 1200px; width: 100%; margin: 0 auto; padding: 40px 24px; flex: 1; }
+        h2 { font-family: 'Space Grotesk', sans-serif; font-size: 32px; margin-bottom: 8px; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 24px; margin-top: 24px; }
+        .card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 24px; backdrop-filter: blur(12px); display: flex; flex-direction: column; justify-content: space-between; }
+        .card h3 { font-family: 'Space Grotesk'; font-size: 20px; margin-bottom: 8px; }
+        .card p { color: var(--text-muted); font-size: 14px; margin-bottom: 20px; }
+        .btn-sub { width: 100%; padding: 12px; border-radius: 10px; border: none; background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary)); color: #fff; font-weight: 700; cursor: pointer; }
+        .btn-sub.subscribed { background: rgba(16, 185, 129, 0.2); border: 1px solid var(--success); color: var(--success); }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="index.html" class="logo"><span></span>AURA OS</a>
+        <div class="nav-links">
+            <a href="explore.html" class="nav-link">Explore</a>
+            <a href="wishlist.html" class="nav-link">Wishlist</a>
+            <a href="community.html" class="nav-link active">Community</a>
+            <a href="dashboard.html" class="nav-link">Dashboard</a>
+        </div>
+    </nav>
+    <div class="container">
+        <h2>Community Subscriptions</h2>
+        <p style="color: var(--text-muted);">Subscribe to specialized event groups to receive priority announcements and updates.</p>
+        <div class="grid" id="communityGrid">
+            <div class="card">
+                <div>
+                    <h3>Pune Indie Music Circle</h3>
+                    <p>Underground live jam sessions, acoustic nights, and indie concert announcements across Pune venues.</p>
+                </div>
+                <button class="btn-sub" onclick="toggleSub(this, 'Pune Indie Music Circle')">Subscribe to Community</button>
+            </div>
+            <div class="card">
+                <div>
+                    <h3>Tech & Code Hackathons</h3>
+                    <p>Spring Boot speed-coding events, system design masterclasses, and local developer meetups.</p>
+                </div>
+                <button class="btn-sub" onclick="toggleSub(this, 'Tech & Code Hackathons')">Subscribe to Community</button>
+            </div>
+            <div class="card">
+                <div>
+                    <h3>Stand-up Comedy & Improv</h3>
+                    <p>Open mic nights, comedy showcases, and weekend festival passes.</p>
+                </div>
+                <button class="btn-sub" onclick="toggleSub(this, 'Stand-up Comedy & Improv')">Subscribe to Community</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleSub(btn, name) {
+            let subs = JSON.parse(localStorage.getItem('aura_subs') || '[]');
+            const isSubbed = subs.includes(name);
+
+            if(isSubbed) {
+                subs = subs.filter(s => s !== name);
+                btn.classList.remove('subscribed');
+                btn.innerText = "Subscribe to Community";
+            } else {
+                subs.push(name);
+                btn.classList.add('subscribed');
+                btn.innerText = "Subscribed ✓";
+            }
+            localStorage.setItem('aura_subs', JSON.stringify(subs));
+        }
+    </script>
+</body>
+</html>
